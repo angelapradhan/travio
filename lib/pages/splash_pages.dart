@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:travio/pages/first_onboarding_pages.dart';
+import 'package:travio/pages/onboarding_pages.dart';
 
 class SplashPages extends StatefulWidget {
   const new({super.key});
@@ -18,9 +18,10 @@ class _SplashPagesState extends State<SplashPages> {
 
     Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
+        // ignore: use_build_context_synchronously
         context,
         MaterialPageRoute(
-          builder: (context) => const FirstOnboardingPages(),
+          builder: (context) => const OnboardingPages(),
         ),
       );
     });
