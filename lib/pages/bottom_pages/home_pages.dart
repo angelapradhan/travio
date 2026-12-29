@@ -1,4 +1,9 @@
+
 import 'package:material_ui/material_ui.dart';
+
+import '../../../widgets/demo_map_box.dart';
+import '../../../widgets/hazard_info_card.dart';
+import '../../../widgets/route_stop_box.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -21,265 +26,160 @@ class _HomePagesState extends State<HomePages> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Search Bar
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFEDE5DC)),
-            ),
-            child: const Row(
+    return Scaffold(
+      backgroundColor: const Color(0xFFFCF9F6),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Top bar
+            Row(
               children: [
-                Icon(Icons.search, color: Color(0xFF9C8E84), size: 20),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Search destination or hazard...',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF9C8E84)),
+                Image.asset('assets/images/logo.png', width: 32, height: 32),
+                const SizedBox(width: 8),
+                const Text(
+                  'TRAVIO',
+                  style: TextStyle(
+                    fontFamily: 'PlusJakartaSans Bold',
+                    fontSize: 18,
+                    color: Color(0xFF2B1B10),
                   ),
                 ),
-                Icon(Icons.mic_none, color: Color(0xFF9C8E84), size: 20),
+                const Spacer(),
+                const Icon(Icons.notifications_none, color: Color(0xFF4A2511)),
+                const SizedBox(width: 10),
+                const CircleAvatar(
+                  radius: 16,
+                  backgroundColor: Color(0xFF4A2511),
+                  child: Icon(Icons.person_outline, size: 18, color: Colors.white),
+                ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-          // Live Route Card
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFEDE5DC)),
+            // Search bar
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: const Color(0xFFEDE5DC)),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.search, size: 20, color: Color(0xFF9C8E84)),
+                  SizedBox(width: 8),
+                  Expanded(child: Text('Search destination or hazard...')),
+                  Icon(Icons.mic_none, size: 20, color: Color(0xFF9C8E84)),
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.alt_route, size: 18, color: Color(0xFF4A2511)),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Live Route',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF2B1B10),
+
+            const SizedBox(height: 12),
+
+            // Live Route card
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: const Color(0xFFEDE5DC)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.alt_route, size: 18, color: Color(0xFF4A2511)),
+                      SizedBox(width: 6),
+                      Text(
+                        'Live Route',
+                        style: TextStyle(fontFamily: 'PlusJakartaSans SemiBold', fontSize: 15),
                       ),
-                    ),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE7F5EC),
-                        borderRadius: BorderRadius.circular(999),
+                      Spacer(),
+                      Chip(
+                        label: Text('Monitored Safe', style: TextStyle(fontSize: 11)),
+                        backgroundColor: Color(0xFFE7F5EC),
+                        visualDensity: VisualDensity.compact,
                       ),
-                      child: const Text(
-                        'Monitored Safe',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF1E7E48),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const RouteStopBox(label: 'ORIGIN', value: 'Lazimpat', icon: Icons.my_location),
+                  const SizedBox(height: 8),
+                  const RouteStopBox(
+                    label: 'DESTINATION',
+                    value: 'Pokhara Lakeside',
+                    icon: Icons.location_on_outlined,
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    children: modes.map((m) {
+                      final active = selectedMode == m;
+                      return ChoiceChip(
+                        label: Text(m),
+                        selected: active,
+                        selectedColor: const Color(0xFF4A2511),
+                        labelStyle: TextStyle(
+                          color: active ? Colors.white : const Color(0xFF2B1B10),
+                          fontSize: 12,
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                _routeStopTile(Icons.my_location, 'ORIGIN', 'Lazimpat'),
-                const SizedBox(height: 8),
-                _routeStopTile(
-                  Icons.location_on_outlined,
-                  'DESTINATION',
-                  'Pokhara Lakeside',
-                ),
-                const SizedBox(height: 12),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: modes.map((mode) {
-                      final bool active = selectedMode == mode;
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: GestureDetector(
-                          onTap: () => setState(() => selectedMode = mode),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: active
-                                  ? const Color(0xFF3E2616)
-                                  : const Color(0xFFF6F2EE),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              mode,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: active
-                                    ? Colors.white
-                                    : const Color(0xFF4A3B32),
-                              ),
-                            ),
-                          ),
-                        ),
+                        onSelected: (_) => setState(() => selectedMode = m),
                       );
                     }).toList(),
                   ),
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Demo route ($selectedMode): Lazimpat -> Pokhara Lakeside',
-                          ),
-                        ),
-                      );
-                    },
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3E2616),
+                      backgroundColor: const Color(0xFF4A2511),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999),
-                      ),
+                      minimumSize: const Size.fromHeight(46),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                     ),
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('Plan Safe Route'),
-                        SizedBox(width: 8),
-                        Icon(Icons.arrow_forward, size: 18),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 14),
-
-          // Filter Chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: filters.map((filter) {
-                final bool active = selectedFilter == filter;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: GestureDetector(
-                    onTap: () => setState(() => selectedFilter = filter),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: active ? const Color(0xFF3E2616) : Colors.white,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: const Color(0xFFE7DFD5)),
-                      ),
-                      child: Text(
-                        filter,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: active
-                              ? Colors.white
-                              : const Color(0xFF4A3B32),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-
-          const SizedBox(height: 12),
-
-          // Demo Map Card
-          Container(
-            height: 200,
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAF1EA),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFDDE5DC)),
-            ),
-            child: const Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.map_outlined, size: 36, color: Color(0xFF3E2616)),
-                  SizedBox(height: 6),
-                  Text(
-                    'Kathmandu Corridor (Demo Map)',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF2B1B10),
-                    ),
-                  ),
-                  Text(
-                    'Balkhu Flood • Kalanki Blockage',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF6F5E53)),
+                    child: const Text('Plan Safe Route  ->'),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _routeStopTile(IconData icon, String label, String value) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF8F5F2),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, size: 18, color: const Color(0xFF8C5A3C)),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF8C7A6E),
-                ),
+            const SizedBox(height: 12),
+
+            // Filter chips
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: filters.map((f) {
+                  final active = selectedFilter == f;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(f),
+                      selected: active,
+                      selectedColor: const Color(0xFF4A2511),
+                      labelStyle: TextStyle(
+                        color: active ? Colors.white : const Color(0xFF2B1B10),
+                        fontSize: 12,
+                      ),
+                      onSelected: (_) => setState(() => selectedFilter = f),
+                    ),
+                  );
+                }).toList(),
               ),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF2B1B10),
-                ),
-              ),
-            ],
-          ),
-        ],
+            ),
+
+            const SizedBox(height: 12),
+
+            DemoMapBox(onReport: () {}),
+
+            const SizedBox(height: 12),
+
+            HazardInfoCard(onBypass: () {}),
+          ],
+        ),
       ),
     );
   }
