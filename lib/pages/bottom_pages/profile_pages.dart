@@ -6,7 +6,7 @@ class ProfilePages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('Demo Profile Page'),
+      child: Text('Profile Page (Demo)'),
     );
   }
 }
