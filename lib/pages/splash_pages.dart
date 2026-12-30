@@ -1,24 +1,23 @@
 import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:travio/pages/onboarding_pages.dart';
 
 class SplashPages extends StatefulWidget {
-  const new({super.key});
+  const SplashPages({super.key});
 
   @override
   State<SplashPages> createState() => _SplashPagesState();
 }
 
 class _SplashPagesState extends State<SplashPages> {
-  //navigation ko timer
+  // navigation ko timer
   @override
   void initState() {
     super.initState();
 
     Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
       Navigator.pushReplacement(
-        // ignore: use_build_context_synchronously
         context,
         MaterialPageRoute(
           builder: (context) => const OnboardingPages(),
@@ -38,7 +37,6 @@ class _SplashPagesState extends State<SplashPages> {
             children: [
               Align(
                 alignment: Alignment.center,
-
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -57,7 +55,6 @@ class _SplashPagesState extends State<SplashPages> {
                                   .withValues(alpha: 0.06),
                             ),
                           ),
-
                           Container(
                             width: 126,
                             height: 126,
@@ -100,13 +97,12 @@ class _SplashPagesState extends State<SplashPages> {
                       ),
                     ),
 
-                    //logo name
-                    // const SizedBox(height: 12),
+                    // logo name
                     const Text(
                       'Travio',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans Bold',
                         fontSize: 28,
-                        fontWeight: FontWeight(700),
                         color: Color(0xFF43271A),
                         letterSpacing: -0.5,
                       ),
@@ -115,8 +111,8 @@ class _SplashPagesState extends State<SplashPages> {
                     const Text(
                       'Safe Travel & Area Alerts',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 13,
-                        fontWeight: FontWeight(600),
                         color: Color(0xFF7E5541),
                         letterSpacing: 1.6,
                       ),
@@ -142,21 +138,19 @@ class _SplashPagesState extends State<SplashPages> {
                           ),
                         ),
                       ),
-                      
                       const SizedBox(height: 14),
                       const Text(
                         'Getting roads ready...',
                         style: TextStyle(
+                          fontFamily: 'PlusJakartaSans Regular',
                           fontSize: 13,
-                          fontWeight: FontWeight(500),
                           color: Color(0xFF6F4E3E),
                         ),
                       ),
-                      
                     ],
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),

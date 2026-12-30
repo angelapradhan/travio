@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:travio/pages/login_pages.dart';
 
@@ -94,8 +93,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                         const Text(
                           'TRAVIO',
                           style: TextStyle(
+                            fontFamily: 'PlusJakartaSans Bold',
                             fontSize: 12,
-                            fontWeight: FontWeight.w700,
                             letterSpacing: 1.0,
                             color: Color(0xFF3E2616),
                           ),
@@ -112,8 +111,8 @@ class _RegisterPagesState extends State<RegisterPages> {
               const Text(
                 'Create Account',
                 style: TextStyle(
+                  fontFamily: 'PlusJakartaSans Bold',
                   fontSize: 28,
-                  fontWeight: FontWeight.bold,
                   color: Color(0xFF2B1B10),
                 ),
               ),
@@ -123,6 +122,7 @@ class _RegisterPagesState extends State<RegisterPages> {
               const Text(
                 'Join the safe travel network and stay alerted anywhere on the road.',
                 style: TextStyle(
+                  fontFamily: 'PlusJakartaSans Regular',
                   fontSize: 14,
                   color: Color(0xFF7E6A5E),
                   height: 1.4,
@@ -148,13 +148,12 @@ class _RegisterPagesState extends State<RegisterPages> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-
                     // full name
                     const Text(
                       'Full Name',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 14,
-                        fontWeight: FontWeight.w500,
                         color: Color(0xFF3E2616),
                       ),
                     ),
@@ -162,9 +161,15 @@ class _RegisterPagesState extends State<RegisterPages> {
                     TextField(
                       controller: _fullNameController,
                       keyboardType: TextInputType.name,
+                      style: const TextStyle(
+                        fontFamily: 'PlusJakartaSans Regular',
+                      ),
                       decoration: InputDecoration(
                         hintText: 'Enter full name',
-                        hintStyle: const TextStyle(color: Color(0xFFB3A79E)),
+                        hintStyle: const TextStyle(
+                          fontFamily: 'PlusJakartaSans Regular',
+                          color: Color(0xFFB3A79E),
+                        ),
                         prefixIcon: const Icon(
                           Icons.person_outline,
                           color: Color(0xFF9C8E84),
@@ -189,8 +194,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                     const Text(
                       'Email Address',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 14,
-                        fontWeight: FontWeight.w500,
                         color: Color(0xFF3E2616),
                       ),
                     ),
@@ -198,9 +203,15 @@ class _RegisterPagesState extends State<RegisterPages> {
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
+                      style: const TextStyle(
+                        fontFamily: 'PlusJakartaSans Regular',
+                      ),
                       decoration: InputDecoration(
                         hintText: 'name@gmail.com',
-                        hintStyle: const TextStyle(color: Color(0xFFB3A79E)),
+                        hintStyle: const TextStyle(
+                          fontFamily: 'PlusJakartaSans Regular',
+                          color: Color(0xFFB3A79E),
+                        ),
                         prefixIcon: const Icon(
                           Icons.mail_outline,
                           color: Color(0xFF9C8E84),
@@ -225,8 +236,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                     const Text(
                       'Mobile Number',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 14,
-                        fontWeight: FontWeight.w500,
                         color: Color(0xFF3E2616),
                       ),
                     ),
@@ -249,8 +260,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                                 color: Color(0xFF6F5E53),
                               ),
                               style: const TextStyle(
+                                fontFamily: 'PlusJakartaSans SemiBold',
                                 fontSize: 14,
-                                fontWeight: FontWeight.w500,
                                 color: Color(0xFF6F5E53),
                               ),
                               items: const ['+977', '+91', '+1', '+44']
@@ -276,9 +287,15 @@ class _RegisterPagesState extends State<RegisterPages> {
                           child: TextField(
                             controller: _mobileController,
                             keyboardType: TextInputType.phone,
+                            style: const TextStyle(
+                              fontFamily: 'PlusJakartaSans Regular',
+                            ),
                             decoration: InputDecoration(
                               hintText: '98637373737',
-                              hintStyle: const TextStyle(color: Color(0xFFB3A79E)),
+                              hintStyle: const TextStyle(
+                                fontFamily: 'PlusJakartaSans Regular',
+                                color: Color(0xFFB3A79E),
+                              ),
                               filled: true,
                               fillColor: const Color(0xFFF6F3F0),
                               contentPadding: const EdgeInsets.symmetric(
@@ -307,8 +324,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                     const Text(
                       'Create Password',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 14,
-                        fontWeight: FontWeight.w500,
                         color: Color(0xFF3E2616),
                       ),
                     ),
@@ -316,9 +333,15 @@ class _RegisterPagesState extends State<RegisterPages> {
                     TextField(
                       controller: _passwordController,
                       obscureText: obscurePassword,
+                      style: const TextStyle(
+                        fontFamily: 'PlusJakartaSans Regular',
+                      ),
                       decoration: InputDecoration(
                         hintText: '••••••••••••',
-                        hintStyle: const TextStyle(color: Color(0xFFB3A79E)),
+                        hintStyle: const TextStyle(
+                          fontFamily: 'PlusJakartaSans Regular',
+                          color: Color(0xFFB3A79E),
+                        ),
                         prefixIcon: const Icon(
                           Icons.lock_outline,
                           color: Color(0xFF9C8E84),
@@ -377,6 +400,7 @@ class _RegisterPagesState extends State<RegisterPages> {
                           child: RichText(
                             text: const TextSpan(
                               style: TextStyle(
+                                fontFamily: 'PlusJakartaSans Regular',
                                 fontSize: 13,
                                 color: Color(0xFF6F5E53),
                                 height: 1.4,
@@ -386,7 +410,7 @@ class _RegisterPagesState extends State<RegisterPages> {
                                 TextSpan(
                                   text: 'Terms of Service',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.w600,
+                                    fontFamily: 'PlusJakartaSans SemiBold',
                                     color: Color(0xFF3E2616),
                                     decoration: TextDecoration.underline,
                                   ),
@@ -395,7 +419,7 @@ class _RegisterPagesState extends State<RegisterPages> {
                                 TextSpan(
                                   text: 'Privacy Policy',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.w600,
+                                    fontFamily: 'PlusJakartaSans SemiBold',
                                     color: Color(0xFF3E2616),
                                     decoration: TextDecoration.underline,
                                   ),
@@ -429,8 +453,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                             Text(
                               'Create Account',
                               style: TextStyle(
+                                fontFamily: 'PlusJakartaSans SemiBold',
                                 fontSize: 16,
-                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             SizedBox(width: 8),
@@ -454,6 +478,7 @@ class _RegisterPagesState extends State<RegisterPages> {
                     child: Text(
                       'OR',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans Regular',
                         fontSize: 12,
                         letterSpacing: 1.2,
                         color: Color(0xFF9C8E84),
@@ -473,6 +498,7 @@ class _RegisterPagesState extends State<RegisterPages> {
                   const Text(
                     'Already have a Travio account? ',
                     style: TextStyle(
+                      fontFamily: 'PlusJakartaSans Regular',
                       fontSize: 14,
                       color: Color(0xFF6F5E53),
                     ),
@@ -482,8 +508,8 @@ class _RegisterPagesState extends State<RegisterPages> {
                     child: const Text(
                       'Log In',
                       style: TextStyle(
+                        fontFamily: 'PlusJakartaSans SemiBold',
                         fontSize: 14,
-                        fontWeight: FontWeight.w600,
                         color: Color(0xFF4A2511),
                         decoration: TextDecoration.underline,
                       ),
